@@ -4,7 +4,9 @@ This module takes a developer's prompt and set of examples (variables, prompts, 
 
 ## Execution
 
-There is an interactive script to play with the functionality in `test.ts`. You can run it by running `ts-node test.ts` in the `grading` directory of the project. The terminal is a bit laggy sometimes.
+To start EvalGen in ChainForge, open the ChainForge UI (for example via `chainforge serve`), run a Prompt Node (or another node that outputs LLM responses), and connect a **Multi-Evaluator** node (**Add Node + > Evaluators > Multi-Evaluator**) to its output. With **AI Support** enabled in Settings (on by default, using your configured AI Support provider), click **Generate evals with EvalGen** inside the Multi-Evaluator node or choose **Generate with EvalGen** from its add-evaluator (`+`) menu to launch the EvalGen Wizard.
+
+The ChainForge backend files for EvalGen reside in `chainforge/react-server/src/backend/evalgen/`, where `test.ts` is a commented-out legacy CLI prototype and no `grading` directory exists in this repository.
 
 ## Architecture
 
