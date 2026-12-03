@@ -361,7 +361,7 @@ const TabularDataNode: React.FC<TabularDataNodeProps> = ({ data, id }) => {
       }
 
       // Extract the file extension from the file name
-      const extension = file.name.split(".").pop();
+      const extension = file.name.split(".").pop()?.toLowerCase();
 
       // Handle file load event
       reader.addEventListener("load", function () {
@@ -413,6 +413,7 @@ const TabularDataNode: React.FC<TabularDataNodeProps> = ({ data, id }) => {
               {
                 const papa_parsed = Papa.parse(reader.result as string, {
                   header: true,
+                  skipEmptyLines: "greedy",
                 });
                 importJSONList(papa_parsed.data);
               }
