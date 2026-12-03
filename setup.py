@@ -17,6 +17,10 @@ rag_deps = [
     "cohere",
     "chonkie>=1.0",
     "model2vec>=0.5.0",  # required by chonkie
+    # chonkie 1.7.0 calls tokie's encode(add_special_tokens=...), which tokie
+    # 0.3.0 dropped: TokenChunker(tokenizer="gpt2") raises TypeError. Raise the
+    # cap once chonkie supports newer tokie.
+    "tokie<0.3",
     # NOTE: Do not cap pyarrow/lancedb. Older pyarrow (<=16) ships no wheels for
     # Python 3.13+, so pip falls back to building from source, which fails.
     "pyarrow>=14.0",

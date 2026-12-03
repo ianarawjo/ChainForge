@@ -22,6 +22,7 @@ cohere
 markitdown[pdf, docx, xlsx, xls, pptx]
 chonkie>=1.0
 model2vec>=0.5.0  # required by chonkie
+tokie<0.3  # chonkie 1.7.0 breaks with tokie 0.3.0 (encode() lost add_special_tokens)
 pyarrow>=14.0
 lancedb>=0.17
 pandas
