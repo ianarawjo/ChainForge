@@ -1559,11 +1559,36 @@ html[data-mantine-color-scheme="dark"] .AmitSahoo45-button-3:active {
   width: 100%;
 }
 
+/* The header is a row: a long title shrinks (the buttons would otherwise
+   wrap below it and overlap the node's content) */
+.node-header {
+  display: flex;
+  align-items: flex-start;
+}
+/* The title takes the room the buttons leave, and is cut off with "…" */
+.node-header-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.node-header-title > * {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.node-header-icon {
+  flex: 0 0 auto;
+}
 .node-header-btns-container {
-  float: right;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-left: 10px;
   margin-right: 0px;
-  margin-left: 10px;
   margin-top: -3px;
+  white-space: nowrap;
 }
 
 /* Close button */
