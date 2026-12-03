@@ -145,28 +145,30 @@ export const NodeLabel: React.FC<NodeLabelProps> = ({
   return (
     <>
       <div className="node-header drag-handle">
-        {icon ? <>{icon}&nbsp;</> : <></>}
+        {icon ? <span className="node-header-icon">{icon}&nbsp;</span> : <></>}
         <AreYouSureModal
           ref={deleteConfirmModal}
           title={deleteConfirmProps.title}
           message={deleteConfirmProps.message}
           onConfirm={deleteConfirmProps.onConfirm}
         />
-        <EditText
-          className="nodrag"
-          name={nodeId ? nodeId + "-label" : "node-label"}
-          defaultValue={title || "Node"}
-          style={{
-            width: "60%",
-            margin: "0px",
-            padding: "0px",
-            minHeight: "18px",
-          }}
-          onEditMode={handleEnterEditMode}
-          onSave={handleNodeLabelChange}
-          inline={true}
-          readonly={editable !== undefined ? !editable : false}
-        />
+        <div className="node-header-title">
+          <EditText
+            className="nodrag"
+            name={nodeId ? nodeId + "-label" : "node-label"}
+            defaultValue={title || "Node"}
+            style={{
+              width: "100%",
+              margin: "0px",
+              padding: "0px",
+              minHeight: "18px",
+            }}
+            onEditMode={handleEnterEditMode}
+            onSave={handleNodeLabelChange}
+            inline={true}
+            readonly={editable !== undefined ? !editable : false}
+          />
+        </div>
         {statusIndicator}
         <div className="node-header-btns-container">
           {customButtons ?? <></>}
