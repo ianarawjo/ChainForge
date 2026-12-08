@@ -2,6 +2,7 @@
 
 **An open-source visual environment for battle-testing prompts to LLMs.** [![Mentioned in Awesome Chainforge](https://awesome.re/mentioned-badge.svg)](https://github.com/loloMD/awesome_chainforge)
 [![Discord](https://img.shields.io/discord/1405689845245804628?label=discord&logo=discord&color=7289da)](https://discord.gg/DNpuumFx)
+[![BYOAIK key handling](https://api.byoaik.com/tools/chainforge/badge.svg)](https://www.byoaik.com/tools/chainforge)
 
 <img width="1517" alt="banner" src="https://github.com/ianarawjo/ChainForge/assets/5251713/570879ef-ef8a-4e00-b37c-b49bc3c1a370">
 
