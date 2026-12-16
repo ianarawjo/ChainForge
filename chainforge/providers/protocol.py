@@ -145,8 +145,11 @@ class CustomProviderProtocol(Protocol):
            - `model`: The name of the particular model to use, from the CF settings window. Useful when you have multiple models for a single provider. Optional.
            - `chat_history`: Providers may be passed a past chat context as a list of chat messages in OpenAI format (see `chainforge.providers.ChatHistory`). 
                              Chat history does not include the new message to send off (which is passed instead as the `prompt` parameter).
-           - `kwargs`: Any other parameters to pass the provider API call, like temperature. Parameter names are the keynames in your provider's settings_schema.
-                       Only relevant if you are defining a custom settings_schema JSON to edit provider/model settings in ChainForge. 
+           - `images`: Optional keyword argument containing a list of data URLs with image MIME types, for example
+                       `data:image/png;base64,...`. Providers can accept `images=None` or read it from `kwargs`.
+                       It may be omitted or empty for text-only prompts.
+           - `kwargs`: Additional keyword arguments include `temperature` and provider-specific fields from
+                       the provider's `settings_schema`.
 
           Returns the response's text, or a `ProviderReply`: a dict with the text and what
           the provider knows about the response (token counts, timings, energy), which

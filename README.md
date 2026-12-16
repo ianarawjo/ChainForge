@@ -108,6 +108,25 @@ For detailed Docker documentation including architecture support, environment va
 - Amazon Bedrock-hosted on-demand inference, including Anthropic Claude 3
 - ...and any other provider through [custom provider scripts](https://chainforge.ai/docs/custom_providers/)!
 
+## Image inputs for custom providers
+
+In a local ChainForge session, upload an image to a Media Node. Put `{image}` in the Prompt Node's text, for example `Describe this image. {image}`, and connect the Media Node's output to the `image` input. Select your custom provider in the Prompt Node and run it.
+
+ChainForge passes the prompt text as `prompt` and the attachments as an optional `images` keyword argument. Each attachment is a data URL with an image MIME type, such as `data:image/png;base64,...`. Give `images` a default of `None` so the same provider can handle text-only prompts.
+
+Save this example as a Python file and add it under **Settings → Custom Providers**. Select **Image Check** and run the prompt to see how many images the provider receives.
+
+```python
+from chainforge.providers import provider
+
+
+@provider(name="Image Check", emoji="📷")
+def image_check(prompt: str, images: list[str] | None = None, **kwargs) -> str:
+    return f"Received {len(images or [])} image(s)."
+```
+
+In a vision provider, include the attachments in the request alongside `prompt`. If the model API accepts data URLs, pass each URL as an image input. If the API expects bytes, split at the first comma and decode the base64 payload. The URL prefix identifies the MIME type if the API needs it.
+
 ## OpenAI-compatible gateways and control planes
 
 ChainForge can also target OpenAI-compatible gateways and control planes instead
